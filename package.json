@@ -1,0 +1,25 @@
+{
+  "name": "wx-brief",
+  "version": "0.1.0",
+  "description": "Summarize NWS Area Forecast Discussions using Claude",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "wx-brief": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.111.0",
+    "cheerio": "^1.2.0",
+    "commander": "^15.0.0",
+    "dotenv": "^17.4.2"
+  },
+  "devDependencies": {
+    "@types/node": "^26.1.1",
+    "typescript": "^5.5.3"
+  }
+}
