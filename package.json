@@ -9,7 +9,8 @@
   },
   "scripts": {
     "build": "tsc",
-    "dev": "tsc --watch"
+    "dev": "tsc --watch",
+    "test": "node --test test/**/*.test.mts"
   },
   "license": "MIT",
   "dependencies": {

@@ -14,6 +14,11 @@ program
   .option('-n, --ver <number>', 'product version (1 = latest)', '1')
   .option('--raw', 'print raw discussion text instead of summary')
   .action(async (office: string | undefined, opts: { product: string; ver: string; raw: boolean }) => {
+    if (!opts.raw && !process.env.ANTHROPIC_API_KEY) {
+      console.error('Error: ANTHROPIC_API_KEY is not set. Add it to your .env file or export it (see .env.example).');
+      process.exit(1);
+    }
+
     const resolvedOffice = office ?? process.env.WX_BRIEF_LOCATION;
     if (!resolvedOffice) {
       console.error('Error: no office specified. Pass one as an argument or set $WX_BRIEF_LOCATION.');

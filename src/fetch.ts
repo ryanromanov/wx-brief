@@ -4,12 +4,12 @@ const BASE_URL = 'https://forecast.weather.gov/product.php';
 
 const SECONDARY_SECTIONS = ['AVIATION', 'MARINE'];
 
-function classifySection(name: string): 'primary' | 'secondary' {
+export function classifySection(name: string): 'primary' | 'secondary' {
   const upper = name.toUpperCase();
   return SECONDARY_SECTIONS.some((s) => upper.includes(s)) ? 'secondary' : 'primary';
 }
 
-function parseSections(text: string) {
+export function parseSections(text: string) {
   const lines = text.split('\n');
   const sections: Array<{ name: string; content: string; priority: 'primary' | 'secondary' }> = [];
 
@@ -79,6 +79,13 @@ export async function fetchDiscussion(
 
   const issuedAtMatch = raw.match(/(\d{3,4} [AP]M \w{3} \w{3} \w{3} \d+ \d{4})/);
   const officeMatch = raw.match(/National Weather Service (.+)/);
+
+  if (!issuedAtMatch) {
+    console.error('Warning: could not extract issue timestamp — weather.gov may have changed its format.');
+  }
+  if (!officeMatch) {
+    console.error('Warning: could not extract office name — weather.gov may have changed its format.');
+  }
 
   return {
     raw,
